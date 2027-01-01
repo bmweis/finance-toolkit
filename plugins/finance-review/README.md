@@ -53,6 +53,7 @@ flowchart LR
 The methods and wording are Brian Weisberg's, with ideas from people worth reading:
 
 - **CJ Gustafson**, Mostly Metrics, *The Annual Planning Bible*: baselines by type of cost, ceilings in place of increases, naming what stops first, and a plan on one page by quarter.
-- **Gary Klein**, *Harvard Business Review*, 2007: the premortem.
 - **OnlyCFO** on board approval: no surprises, and a few assumptions drive most of a model.
 - **Hemrock** on model building: keep inputs apart from math.
+
+The premortem in `test-decision` comes from a 2007 *Harvard Business Review* article by Gary Klein.

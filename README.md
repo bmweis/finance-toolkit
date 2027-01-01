@@ -59,7 +59,7 @@ Three of these are Claude plugins: `finance-review`, `financial-model-builder` a
 
 ## Credits
 
-Ideas here come from people worth reading: CJ Gustafson at Mostly Metrics, OnlyCFO, Gary Klein on premortems, and Taylor Davidson at Hemrock on keeping inputs apart from math. The details are in each folder.
+Ideas here come from people worth reading: CJ Gustafson at Mostly Metrics, OnlyCFO, and Taylor Davidson at Hemrock on keeping inputs apart from math. The details are in each folder.
 
 The pages use [Figtree and IBM Plex Sans](licenses), both under the SIL Open Font License.
 
