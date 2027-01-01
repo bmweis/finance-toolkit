@@ -1,0 +1,24 @@
+{
+  "name": "finance-toolkit",
+  "description": "Brian Weisberg's AI tools for finance teams",
+  "owner": {
+    "name": "Brian Weisberg"
+  },
+  "plugins": [
+    {
+      "name": "finance-review",
+      "source": "./plugins/finance-review",
+      "description": "Check, review and test a model, a plan or a decision"
+    },
+    {
+      "name": "financial-model-builder",
+      "source": "./plugins/financial-model-builder",
+      "description": "Build a financial model, or take on one you already have"
+    },
+    {
+      "name": "deal-desk",
+      "source": "./plugins/deal-desk",
+      "description": "Draft, review and check customer contracts"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+[
+ {
+  "deal": {
+   "id": "D-1001",
+   "name": "Sample Valley Water District: Platform",
+   "owner": "Account rep",
+   "stage": "closed-won",
+   "type": "new",
+   "start": "2026-07-01",
+   "end": "2029-06-30",
+   "term_months": 36,
+   "auto_renew": false,
+   "amount": 40000,
+   "one_time_fees": 8000,
+   "contract_link": "signed-agreement.docx",
+   "lines": [
+    {
+     "product": "Platform",
+     "label": "Platform Year 1",
+     "kind": "subscription",
+     "start": "2026-07-01",
+     "end": "2027-06-30",
+     "list_price": 40000,
+     "quantity": 1,
+     "discount": 0,
+     "billing_frequency": "Annual",
+     "year1": true,
+     "final_year": false
+    },
+    {
+     "product": "Platform",
+     "label": "Platform Year 2",
+     "kind": "subscription",
+     "start": "2027-07-01",
+     "end": "2028-06-30",
+     "list_price": 42000,
+     "quantity": 1,
+     "discount": 0,
+     "billing_frequency": "Annual",
+     "year1": false,
+     "final_year": false
+    },
+    {
+     "product": "Platform",
+     "label": "Platform Year 3",
+     "kind": "subscription",
+     "start": "2028-07-01",
+     "end": "2029-06-30",
+     "list_price": 44944,
+     "quantity": 1,
+     "discount": 0,
+     "billing_frequency": "Annual",
+     "year1": false,
+     "final_year": true
+    },
+    {
+     "product": "Implementation",
+     "label": "Implementation",
+     "kind": "one_time",
+     "start": null,
+     "end": null,
+     "list_price": 8000,
+     "quantity": 1,
+     "discount": 0,
+     "billing_frequency": "One-time",
+     "year1": false,
+     "final_year": false
+    }
+   ]
+  },
+  "contract": {
+   "source": "signed-agreement.docx, signed 6/15/2026",
+   "kind": "new",
+   "start": "2026-07-01",
+   "end": "2029-06-30",
+   "term_months": 36,
+   "auto_renew": false,
+   "prior_end": null,
+   "quotes": {
+    "R7": "Customer may add a fourth year at $47,640.64 if it asks in writing by March 31, 2029.",
+    "R11": "This Agreement does not renew automatically.",
+    "R15": "from July 1, 2026 through June 30, 2029",
+    "R16": "Exhibit A price table"
+   },
+   "lines": [
+    {
+     "product": "Platform",
+     "kind": "subscription",
+     "start": "2026-07-01",
+     "end": "2027-06-30",
+     "net": 40000
+    },
+    {
+     "product": "Platform",
+     "kind": "subscription",
+     "start": "2027-07-01",
+     "end": "2028-06-30",
+     "net": 42400
+    },
+    {
+     "product": "Platform",
+     "kind": "subscription",
+     "start": "2028-07-01",
+     "end": "2029-06-30",
+     "net": 44944
+    },
+    {
+     "product": "Implementation",
+     "kind": "one_time",
+     "start": null,
+     "end": null,
+     "net": 8000
+    }
+   ]
+  }
+ }
+]

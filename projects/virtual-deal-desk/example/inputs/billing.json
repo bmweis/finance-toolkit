@@ -1,0 +1,31 @@
+{
+ "note": "What the billing system shows for D-1001",
+ "customer": "Sample Valley Water District",
+ "start": "2026-07-01",
+ "end": "2029-06-30",
+ "term_months": 36,
+ "years": [
+  {
+   "start": "2026-07-01",
+   "amount": 40000,
+   "status": "Paid"
+  },
+  {
+   "start": "2027-07-01",
+   "amount": 42000,
+   "status": "Scheduled"
+  },
+  {
+   "start": "2028-07-01",
+   "amount": 44944,
+   "status": "Scheduled"
+  }
+ ],
+ "one_time": [
+  {
+   "item": "Implementation",
+   "amount": 8000,
+   "status": "Paid"
+  }
+ ]
+}

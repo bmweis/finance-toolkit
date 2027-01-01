@@ -1,0 +1,97 @@
+contract,set,segment,clause,asked,outcome
+Contract 01,build,public,Payment days,yes,given
+Contract 01,build,public,Breach notice,yes,given
+Contract 01,build,public,Liability cap,yes,held
+Contract 01,build,public,Termination for convenience,yes,partial
+Contract 01,build,public,Logo use,yes,given
+Contract 01,build,public,Governing law,no,
+Contract 02,build,private,Payment days,yes,given
+Contract 02,build,private,Breach notice,yes,partial
+Contract 02,build,private,Liability cap,yes,held
+Contract 02,build,private,Termination for convenience,yes,held
+Contract 02,build,private,Logo use,yes,given
+Contract 02,build,private,Governing law,no,
+Contract 03,build,public,Payment days,yes,given
+Contract 03,build,public,Breach notice,yes,given
+Contract 03,build,public,Liability cap,yes,partial
+Contract 03,build,public,Termination for convenience,no,
+Contract 03,build,public,Logo use,no,
+Contract 03,build,public,Governing law,no,
+Contract 04,holdout,private,Payment days,yes,given
+Contract 04,holdout,private,Breach notice,no,
+Contract 04,holdout,private,Liability cap,no,
+Contract 04,holdout,private,Termination for convenience,yes,partial
+Contract 04,holdout,private,Logo use,yes,given
+Contract 04,holdout,private,Governing law,no,
+Contract 05,build,public,Payment days,yes,given
+Contract 05,build,public,Breach notice,yes,partial
+Contract 05,build,public,Liability cap,yes,held
+Contract 05,build,public,Termination for convenience,no,
+Contract 05,build,public,Logo use,no,
+Contract 05,build,public,Governing law,no,
+Contract 06,build,private,Payment days,no,
+Contract 06,build,private,Breach notice,yes,held
+Contract 06,build,private,Liability cap,yes,held
+Contract 06,build,private,Termination for convenience,yes,held
+Contract 06,build,private,Logo use,no,
+Contract 06,build,private,Governing law,no,
+Contract 07,build,public,Payment days,yes,given
+Contract 07,build,public,Breach notice,no,
+Contract 07,build,public,Liability cap,no,
+Contract 07,build,public,Termination for convenience,no,
+Contract 07,build,public,Logo use,yes,given
+Contract 07,build,public,Governing law,no,
+Contract 08,build,private,Payment days,yes,given
+Contract 08,build,private,Breach notice,no,
+Contract 08,build,private,Liability cap,no,
+Contract 08,build,private,Termination for convenience,no,
+Contract 08,build,private,Logo use,no,
+Contract 08,build,private,Governing law,no,
+Contract 09,holdout,public,Payment days,no,
+Contract 09,holdout,public,Breach notice,yes,given
+Contract 09,holdout,public,Liability cap,no,
+Contract 09,holdout,public,Termination for convenience,no,
+Contract 09,holdout,public,Logo use,no,
+Contract 09,holdout,public,Governing law,no,
+Contract 10,build,private,Payment days,yes,given
+Contract 10,build,private,Breach notice,no,
+Contract 10,build,private,Liability cap,no,
+Contract 10,build,private,Termination for convenience,no,
+Contract 10,build,private,Logo use,no,
+Contract 10,build,private,Governing law,no,
+Contract 11,build,public,Payment days,no,
+Contract 11,build,public,Breach notice,no,
+Contract 11,build,public,Liability cap,no,
+Contract 11,build,public,Termination for convenience,no,
+Contract 11,build,public,Logo use,no,
+Contract 11,build,public,Governing law,no,
+Contract 12,build,private,Payment days,no,
+Contract 12,build,private,Breach notice,no,
+Contract 12,build,private,Liability cap,no,
+Contract 12,build,private,Termination for convenience,no,
+Contract 12,build,private,Logo use,no,
+Contract 12,build,private,Governing law,no,
+Contract 13,build,public,Payment days,no,
+Contract 13,build,public,Breach notice,no,
+Contract 13,build,public,Liability cap,no,
+Contract 13,build,public,Termination for convenience,no,
+Contract 13,build,public,Logo use,no,
+Contract 13,build,public,Governing law,no,
+Contract 14,holdout,private,Payment days,no,
+Contract 14,holdout,private,Breach notice,no,
+Contract 14,holdout,private,Liability cap,no,
+Contract 14,holdout,private,Termination for convenience,no,
+Contract 14,holdout,private,Logo use,no,
+Contract 14,holdout,private,Governing law,no,
+Contract 15,build,public,Payment days,no,
+Contract 15,build,public,Breach notice,no,
+Contract 15,build,public,Liability cap,no,
+Contract 15,build,public,Termination for convenience,no,
+Contract 15,build,public,Logo use,no,
+Contract 15,build,public,Governing law,no,
+Contract 16,build,private,Payment days,no,
+Contract 16,build,private,Breach notice,no,
+Contract 16,build,private,Liability cap,no,
+Contract 16,build,private,Termination for convenience,no,
+Contract 16,build,private,Logo use,no,
+Contract 16,build,private,Governing law,no,

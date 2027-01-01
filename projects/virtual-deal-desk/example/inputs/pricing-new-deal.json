@@ -1,0 +1,39 @@
+{
+ "deal_type": "new",
+ "customer": "Sample Valley Water District",
+ "paper": "entity-a",
+ "original_net_days": 30,
+ "options": [
+  {
+   "name": "Option 1",
+   "label": "3 years, 6% a year",
+   "start": "2026-07-01",
+   "years": 3,
+   "year1_price": 40000,
+   "escalator_pct": 6,
+   "service_name": "Platform",
+   "one_time": [
+    {
+     "name": "Implementation",
+     "amount": 8000
+    }
+   ]
+  },
+  {
+   "name": "Option 2",
+   "label": "3 years, flat, Net 60",
+   "start": "2026-07-01",
+   "years": 3,
+   "year1_price": 40000,
+   "escalator_pct": 0,
+   "service_name": "Platform",
+   "payment_net_days": 60,
+   "one_time": [
+    {
+     "name": "Implementation",
+     "amount": 8000
+    }
+   ]
+  }
+ ]
+}

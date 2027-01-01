@@ -1,0 +1,15 @@
+{
+  "name": "financial-model-builder",
+  "version": "0.3.0",
+  "description": "Five generic finance skills: take on a model you already have, build a new one, roll a model forward with a one-page driver review, write a how-it-works doc, and clean up project docs. Pairs with finance-review.",
+  "author": {
+    "name": "Brian Weisberg"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "finance",
+    "fpa",
+    "modeling",
+    "documentation"
+  ]
+}

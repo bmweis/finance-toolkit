@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{NAME}}: model map</title>
+<meta name="claude:search" content="A clickable map and review of a financial model. It draws the tabs in layers, from data to summaries, shows what each one reads and feeds, links to its sections, and lists major and minor things to fix.">
+<style>
+:root{--bg:#fff;--ink:#14181f;--mute:#5f6b79;--line:#dfe4ea;--soft:#f5f7fa;--blue:#0061e0;--tint:#d7edff;--bad:#c62828;--badt:#fdeaea;--warn:#8a5a00;--warnt:#fff3d9;--ok:#0a7a4b;--okt:#e3f5ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12161c;--ink:#eef1f5;--mute:#a3afbd;--line:#2c343f;--soft:#1a2028;--blue:#72a8ed;--tint:#17365c;--bad:#ff9a94;--badt:#43201f;--warn:#ffcf70;--warnt:#3d300f;--ok:#7fdcb0;--okt:#143527}}
+:root[data-theme=dark]{--bg:#12161c;--ink:#eef1f5;--mute:#a3afbd;--line:#2c343f;--soft:#1a2028;--blue:#72a8ed;--tint:#17365c;--bad:#ff9a94;--badt:#43201f;--warn:#ffcf70;--warnt:#3d300f;--ok:#7fdcb0;--okt:#143527}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 18px 60px}h1{font-size:26px;line-height:1.2;margin:0 0 4px}h2{font-size:19px;margin:40px 0 4px}p{margin:0 0 14px;color:var(--mute)}
+.verdict{display:inline-block;margin:14px 0 6px;padding:8px 14px;border-radius:8px;font-weight:700;font-size:18px}
+.fix{background:var(--badt);color:var(--bad)}.tidy{background:var(--warnt);color:var(--warn)}.good{background:var(--okt);color:var(--ok)}.off{background:var(--soft);color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.card{border:1px solid var(--line);border-radius:10px;padding:12px}.card b{display:block}.card small{color:var(--mute);display:block;line-height:1.35;margin-top:6px}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;margin-top:4px}
+#map{position:relative;margin-top:14px}#map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.layer{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--soft)}.layer h3{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tab{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;text-align:left}
+.tab i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--ok)}.tab i.fix{background:var(--bad)}.tab i.tidy{background:#d99000}
+.tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.pick .tab{opacity:.35}.pick .tab.on{opacity:1;border-color:var(--blue)}.pick .tab.me{opacity:1;background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.down{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;color:var(--mute);font-size:13px}.down span:before{content:"▼ "}
+#say{position:sticky;bottom:0;z-index:3;margin-top:12px;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:10px;padding:10px 14px;background:var(--bg);font-size:15px;max-height:46vh;overflow:auto}#say b{display:block}#say p{margin:6px 0 0;color:var(--ink)}#say p span{color:var(--mute)}a{color:var(--blue)}.go{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.go a,.go span,.open{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;text-decoration:none}.open{margin-top:8px;background:var(--blue);color:var(--bg);font-weight:700}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}.item.major{border-left:5px solid var(--bad)}.item.minor{border-left:5px solid #d99000}
+.item b{display:block}.item div{color:var(--mute);font-size:14.5px}.item em{font-style:normal;color:var(--ink)}
+details{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}summary{cursor:pointer;font-weight:700}details div{margin-top:8px;font-size:14.5px;color:var(--mute)}details div b{color:var(--ink);display:block}
+.as{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}.as header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.as header a,.as header b{font-weight:700;color:var(--ink)}.as header .tag{margin:0;white-space:nowrap}
+.strip{position:relative;height:30px;margin:8px 8px 4px}.strip:before{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:var(--line)}.strip u{position:absolute;top:7px;height:16px;background:var(--tint);border:1px solid var(--blue);border-radius:4px}.strip i{position:absolute;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--blue)}.strip i.r{background:var(--ink);border-radius:2px;width:12px;height:12px;top:9px;margin-left:-6px}.strip i.y{background:var(--bg);border:2px solid var(--mute)}
+.key{position:static;height:auto;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}.key span{display:flex;align-items:center;gap:6px}.key i,.key u{position:static!important;margin:0!important;display:inline-block}.key:before{display:none}.key u{width:26px;height:14px}
+.vals{font-size:14.5px;color:var(--mute)}.vals b{color:var(--ink)}.vals div{margin-top:2px}
+@media(max-width:640px){.cards{gap:8px;grid-template-columns:repeat(2,1fr)}.card{padding:9px}.card small{display:none}.tag{font-size:12.5px;padding:1px 6px}h1{font-size:24px}h2{margin-top:28px}}
+</style></head><body><main>
+<h1 id="n"></h1><p id="sub"></p><div id="v" class="verdict"></div>
+<section class="cards" id="score"></section>
+<h2>The map</h2><p>Data should move down the page. Tap a tab to see what it reads, what it feeds and what's inside. Red lines run backward.</p>
+<div id="map"></div><div id="say" aria-live="polite"></div>
+<section id="as"><h2>Are the assumptions reasonable?</h2><p id="asn"></p><div id="asl"></div></section>
+<section id="ch"><h2>Are the charts clear?</h2><p>Checked from each chart's settings against Darkhorse's "remove to improve" approach, web accessibility rules and our chart card.</p><div id="chl"></div></section>
+<h2>Fix first</h2><div id="major"></div>
+<h2>Tidy when you can</h2><div id="minor"></div>
+<section id="ac" hidden><h2>Accepted, with a reason</h2><p>Looked at and left on purpose. Each one comes back if it grows.</p><div id="acl"></div></section>
+<h2>What this can't see</h2><p>Whether an assumption is right, only whether history and peers support it. Whether the numbers match the source systems. How a chart looks on a screen. Those need a person.</p>
+</main><script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},f=n=>n.toLocaleString('en-US');
+$('n').textContent=D.name;$('sub').textContent=`${f(D.formulas)} formulas on ${D.layers.reduce((a,l)=>a+l.tabs.length,0)} tabs`;
+$('v').textContent=D.verdict+(D.major?` · ${D.major} to fix first`:'');$('v').classList.add(D.major?'fix':D.verdict=='Elegant'?'good':'tidy');
+const word={fix:'Fix',tidy:'Tidy',good:'Good','not run':'Not run'};
+D.score.forEach(s=>{const c=E('div','card');c.append(E('b','',s.area),E('span','tag '+(s.status=='not run'?'off':s.status),s.status=='fix'?`Fix ${s.major}`:s.status=='tidy'?`Tidy ${s.minor}`:word[s.status]),E('small','',s.good));$('score').append(c)});
+const state={};D.findings.forEach(x=>{if(x.level=='major')state[x.tab]='fix';else state[x.tab]=state[x.tab]||'tidy'});
+const layerOf={},P={},back=new Set(D.back.map(b=>b.join('|')));const L=D.layers.filter(l=>l.tabs.length);
+L.forEach((l,i)=>{if(i){const up=L.slice(0,i).flatMap(z=>z.tabs),n=D.links.filter(k=>up.includes(k[0])&&l.tabs.includes(k[1])).length;const a=E('div','down');a.append(E('span','',`${n} links down`));$('map').append(a)}
+ const b=E('div','layer');b.append(E('h3','',l.title));const w=E('div','tabs');l.tabs.forEach(t=>{layerOf[t]=i;const p=E('button','tab');p.type='button';p.append(E('i',state[t]||''),document.createTextNode(t));p.onclick=()=>pick(p.classList.contains('me')?null:t);P[t]=p;w.append(p)});b.append(w);$('map').append(b)});
+const S=document.createElementNS('http://www.w3.org/2000/svg','svg');$('map').append(S);let cur=null;
+function line(a,b,red){const o=red?7:0,m=$('map').getBoundingClientRect(),p=P[a].getBoundingClientRect(),q=P[b].getBoundingClientRect(),down=p.top<q.top-5,same=Math.abs(p.top-q.top)<=5;
+ const x1=p.left+p.width/2-m.left+o,x2=q.left+q.width/2-m.left+o,y1=(same||!down?p.top:p.bottom)-m.top,y2=(same?q.top:down?q.top:q.bottom)-m.top,k=same?-26:(y2-y1)/2;
+ const e=document.createElementNS(S.namespaceURI,'path');e.setAttribute('d',`M${x1},${y1}C${x1},${y1+k} ${x2},${same?y2-26:y2-k} ${x2},${y2}`);e.setAttribute('fill','none');e.setAttribute('stroke',red?'var(--bad)':'var(--blue)');e.setAttribute('stroke-width',red?2.4:1.6);e.setAttribute('opacity',.8);S.append(e);
+ const c=document.createElementNS(S.namespaceURI,'circle');c.setAttribute('cx',x2);c.setAttribute('cy',y2);c.setAttribute('r',3.5);c.setAttribute('fill',red?'var(--bad)':'var(--blue)');S.append(c)}
+function pick(t){cur=t;S.replaceChildren();$('map').classList.toggle('pick',!!t);Object.values(P).forEach(p=>p.classList.remove('me','on'));const s=$('say');s.replaceChildren();
+ if(!t){const n=D.back.length;s.textContent=n?`${n} links run backward, up the page. Tap a tab to trace them.`:'Every link runs down the page.';return}
+ P[t].classList.add('me');const IN=D.links.filter(k=>k[1]==t&&P[k[0]]),OUT=D.links.filter(k=>k[0]==t&&P[k[1]]);[...IN,...OUT].sort((a,b)=>back.has(a[0]+'|'+a[1])-back.has(b[0]+'|'+b[1])).forEach(k=>{P[k[0]==t?k[1]:k[0]].classList.add('on');line(k[0],k[1],back.has(k[0]+'|'+k[1]))});
+ const by=(A,i)=>{const z=A.sort((a,b)=>b[2]-a[2]).map(k=>k[i]);return z.length?z.slice(0,4).join(', ')+(z.length>4?` and ${z.length-4} more`:''):'nothing in this file'};const row=(a,b)=>{const p=E('p');p.append(E('span','',a+' '),document.createTextNode(b));return p},to=r=>D.url&&t in D.gid?`${D.url}/edit#gid=${D.gid[t]}${r?`&range=A${r}`:''}`:'',lk=(c,x,r)=>{const h=to(r),a=E(h?'a':'span',c,x);if(h){a.href=h;a.target='_blank';a.rel='noopener'}return a};s.append(E('b','',t));if(to())s.append(lk('open','Open this tab'));s.append(row('Reads',by(IN,0)),row('Feeds',by(OUT,1)));
+ const n=D.findings.filter(x=>x.tab==t);if(n.length)s.append(row('To look at',n.map(x=>x.what).join('; ')));const q=D.parts[t]||[];if(q.length){const g=E('div','go');q.forEach(([r,x])=>g.append(lk('',x,r)));s.append(E('p','','Sections'),g)}s.scrollTop=0}
+const card=(x,l)=>{const c=E('div','item '+l);c.append(E('b','',`${x.tab}: ${x.what}`));if(x.where)c.append(E('div','',`Where: ${x.where}${x.n>1?` (${f(x.n)} cells)`:''}`));if(x.fix)c.append(E('div','',(/^known/.test(x.what)?'Note: ':'Fix: ')+x.fix));return c};
+const A0=D.assume||[];if(!A0.length)$('as').hidden=true;else{const V=(v,m)=>v==null?'none':m=='pct'?v.toFixed(1)+'%':m=='usdk'?(Math.abs(v)>=1000?'$'+(v/1000).toFixed(1)+'M':'$'+v.toFixed(0)+'K'):m=='mo'?v.toFixed(0)+' months':Math.abs(v)<20?v.toFixed(1):f(Math.round(v));
+ $('asn').textContent=`Each driver against its own history and peers. ${A0.filter(x=>x.level=='good').length} of ${A0.length} are in line or cautious.${D.assume_note?' '+D.assume_note:''}`;
+ const k=E('div','strip key');[['i','','Plan'],['i','r','Recent'],['i','y','Year before'],['u','','Peer range']].forEach(([t,c,x])=>{const s=E('span');s.append(E(t,c),document.createTextNode(x));k.append(s)});$('asl').append(k);
+ const T={tidy:'tidy',good:'good',none:'off'},draw=(x,box)=>{const c=E('div','as'),h=E('header'),g=x.tab in(D.gid||{})&&D.url?`${D.url}/edit#gid=${D.gid[x.tab]}&range=A${x.row}`:'',n=E(g?'a':'b','',x.name);if(g){n.href=g;n.target='_blank';n.rel='noopener'}h.append(n,E('span','tag '+T[x.level],x.read));c.append(h);
+  const P=x.peer||[],all=[x.plan,x.recent,x.before,...P].filter(v=>v!=null),lo=Math.min(...all),hi=Math.max(...all),at=v=>hi==lo?50:4+92*(v-lo)/(hi-lo),s=E('div','strip');s.setAttribute('aria-hidden','true');if(P.length){const u=E('u');u.style.left=at(P[0])+'%';u.style.width=at(P[2])-at(P[0])+'%';s.append(u)}
+  [['y',x.before],['r',x.recent],['',x.plan]].forEach(([q,v])=>{if(v!=null){const i=E('i',q);i.style.left=at(v)+'%';s.append(i)}});c.append(s);
+  const v=E('div','vals'),l=E('div');x.names.forEach((q,i)=>{if(i)l.append(document.createTextNode(' · '));l.append(document.createTextNode(q+' '),E('b','',V([x.plan,x.recent,x.before][i],x.fmt)))});v.append(l);
+  if(x.near)v.append(E('div','',`Next 3 months ${V(x.near[0],x.fmt)} · last 3 ${V(x.near[1],x.fmt)} · same 3 last year ${V(x.near[2],x.fmt)}`));
+  if(P.length){const d=E('div','',`Peers ${V(P[0],x.fmt)} to ${V(P[2],x.fmt)}${P[1]!=null?`, median ${V(P[1],x.fmt)}`:''}. `);if(x.link){const a=E('a','',x.source);a.href=x.link;a.target='_blank';a.rel='noopener';d.append(a)}else d.append(document.createTextNode(x.source));v.append(d)}
+  if(x.say)v.append(E('div','',x.say+'.'));if(x.why)v.append(E('div','',x.why));c.append(v);box.append(c)};
+ A0.filter(x=>x.level!='good').forEach(x=>draw(x,$('asl')));const ok=A0.filter(x=>x.level=='good');if(ok.length){const d=E('details');d.append(E('summary','',`${ok.length} in line or cautious`));ok.forEach(x=>draw(x,d));$('asl').append(d)}}
+const C0=D.charts||[];if(!C0.length)$('ch').hidden=true;else{const F=D.findings.filter(x=>x.area=='Charts');F.forEach(x=>$('chl').append(card(x,x.level)));if(!F.length)$('chl').append(E('p','','Every chart passes.'));const d=E('details');d.append(E('summary','','Chart by chart'));C0.forEach(c=>{const b=E('div');b.append(E('b','',c.title),document.createTextNode(c.problems.length?c.problems.map(p=>p[2]).join('; '):'Clear'));d.append(b)});$('chl').append(d)}
+['major','minor'].forEach(l=>{const A=D.findings.filter(x=>x.level==l&&(l=='major'||!['Assumptions','Charts'].includes(x.area)));if(!A.length)$(l).append(E('p','','Nothing here.'));A.forEach(x=>$(l).append(card(x,l)))});
+const K0=D.accepted||[];if(K0.length){$('ac').hidden=false;K0.forEach(x=>{const c=E('div','item');c.append(E('b','',x.tab),E('div','',x.what+(x.n>1?` (${f(x.n)})`:'')),E('div','',x.accepted));$('acl').append(c)})}
+pick(null);addEventListener('resize',()=>pick(cur));
+</script></body></html>

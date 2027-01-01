@@ -1,0 +1,38 @@
+{
+ "deal": {
+  "kind": "msa",
+  "customer": "Sample Valley Water District",
+  "title_must_contain": [
+   "Master Services Agreement"
+  ],
+  "tcv": "135344.00"
+ },
+ "standards": {
+  "source": "contract-positions-playbook sections 2, 4 and 5; deal-desk-playbook section 3; read for this example",
+  "required_sentences": [
+   "This Agreement is the parties' whole agreement on its subject and replaces earlier discussions about it."
+  ],
+  "entity_name": "Example Software, Inc.",
+  "stale_names": [
+   "Example Software LLC"
+  ],
+  "placeholder_patterns": [
+   "\\[[A-Z][A-Z /]+\\]"
+  ],
+  "blank_ok_labels": [
+   "Example Software, Inc.:",
+   "Sample Valley Water District:"
+  ],
+  "must_fill_labels": [
+   "Billing contact:"
+  ],
+  "required_modules": [
+   "Core platform"
+  ],
+  "max_period_months": 12,
+  "price_table_must_have": [
+   "Service Period Start",
+   "Service Period End"
+  ]
+ }
+}

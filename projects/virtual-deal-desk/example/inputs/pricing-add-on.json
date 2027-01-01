@@ -1,0 +1,37 @@
+{
+ "deal_type": "addon",
+ "customer": "Sample Valley Water District",
+ "paper": "entity-a",
+ "existing_commitment": [
+  {
+   "start": "2026-07-01",
+   "end": "2027-06-30",
+   "amount": 40000
+  },
+  {
+   "start": "2027-07-01",
+   "end": "2028-06-30",
+   "amount": 42400
+  },
+  {
+   "start": "2028-07-01",
+   "end": "2029-06-30",
+   "amount": 44944
+  }
+ ],
+ "options": [
+  {
+   "name": "Add-on",
+   "label": "Analytics from 11/1/2026",
+   "service_name": "Platform",
+   "first_year_number": 2,
+   "addon": {
+    "name": "Analytics",
+    "start": "2026-11-01",
+    "annual_price": 6000,
+    "escalator_pct": 6,
+    "hold_flat": true
+   }
+  }
+ ]
+}

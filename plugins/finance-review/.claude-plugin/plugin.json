@@ -1,0 +1,16 @@
+{
+  "name": "finance-review",
+  "version": "1.0.0",
+  "description": "A finance leader's review desk: rank the drivers that matter, run a what-do-you-need-to-believe exercise, check formulas and formatting, review models, plans, decisions and changes, and prepare for the board and budget season.",
+  "author": {
+    "name": "Brian Weisberg"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "FP&A",
+    "financial model",
+    "drivers",
+    "budget",
+    "board"
+  ]
+}
