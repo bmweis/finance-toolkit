@@ -51,6 +51,10 @@ Three of these are Claude plugins: `finance-review`, `financial-model-builder` a
 | `pages` | Three pages, each with its workbook |
 | `downloads` | The plugins, packaged to upload |
 
+## Sample and remix
+
+Every sample here is already cleared. Take one, flip it, make it yours. Then [open an issue](https://github.com/bmweis/finance-toolkit/issues/new) and show me what you made. [Made-up numbers only](CONTRIBUTING.md), please.
+
 ## What it won't do
 
 - **Decide for you.** It reads, drafts and checks. A person approves.
